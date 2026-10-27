@@ -1,24 +1,39 @@
 
-from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
+import os
 from pathlib import Path
+
+from flask import Flask
+from extensions import db
 
 app = Flask(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent
+
+app.config["SECRET_KEY"] = os.environ.get(
+    "FLASK_SECRET_KEY",
+    "dev-only-change-this-secret"
+)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = (
     f"sqlite:///{BASE_DIR / 'trekking.db'}"
 )
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-db = SQLAlchemy(app)
+db.init_app(app)
 
+# Import models before registering routes
+import models
+from auth import auth_bp
+from routes import api_bp
+from admin_routes import admin_bp
 
+app.register_blueprint(auth_bp, url_prefix="/api/auth")
+app.register_blueprint(api_bp, url_prefix="/api")
+app.register_blueprint(admin_bp, url_prefix="/api/admin")
 @app.route("/")
 def home():
     return {"message": "Trekking Management API is running"}
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5001)

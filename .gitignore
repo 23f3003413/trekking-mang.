@@ -1,14 +1,20 @@
+# macOS
+.DS_Store
+
+# Local test cookies
+*-cookies.txt
+cookies.txt
 
 # Python virtual environment
 .venv/
 venv/
 
-# Python cache files
+# Python cache
 __pycache__/
 *.py[cod]
 
 # SQLite database
 backend/*.db
 
-# Environment variables and secrets
+# Environment variables
 .env
