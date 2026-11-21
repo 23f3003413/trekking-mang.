@@ -1,4 +1,4 @@
-
+from flask_cors import CORS
 import os
 from pathlib import Path
 
@@ -6,6 +6,11 @@ from flask import Flask
 from extensions import db
 
 app = Flask(__name__)
+CORS(
+    app,
+    origins=["http://localhost:5173"],
+    supports_credentials=True
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 

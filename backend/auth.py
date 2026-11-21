@@ -61,7 +61,9 @@ def login():
         return jsonify({
             "error": "Email and password are required"
         }), 400
-
+    # Fetch user from database
+    user = User.query.filter_by(email=email).first()    
+    
     if not user or not user.check_password(password):
         return jsonify({"error": "Invalid email or password"}), 401
 
