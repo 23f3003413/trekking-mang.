@@ -50,6 +50,12 @@ class Trek(db.Model):
         nullable=False,
         default="Pending"
     )
+    
+    progress = db.Column(
+        db.String(20),
+        nullable=False,
+        default="Not Started"
+    )
 
     start_date = db.Column(db.Date, nullable=False)
     end_date = db.Column(db.Date, nullable=False)
@@ -68,6 +74,11 @@ class Trek(db.Model):
         db.CheckConstraint(
             "status IN ('Pending', 'Approved', 'Open', 'Closed', 'Completed')",
             name="check_trek_status"
+        ),
+        
+        db.CheckConstraint(
+            "progress IN ('Not Started', 'Started', 'Ongoing', 'Completed')",
+            name="check_trek_progress"
         ),
         db.CheckConstraint(
             "duration > 0",
