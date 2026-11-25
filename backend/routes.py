@@ -186,6 +186,7 @@ def update_trek_status(trek_id):
     })
 
 
+
 # Update Trek Progress
 @api_bp.route("/staff/treks/<int:trek_id>/progress", methods=["PUT"])
 @role_required("Trek Staff")
@@ -207,58 +208,49 @@ def update_trek_progress(trek_id):
     ]
 
     if progress not in valid_progress:
+        return jsonify({"error": "Invalid trek progress"}), 400
+
+    # A completed trek cannot be reopened.
+    if trek.status == "Completed" and progress != "Completed":
         return jsonify({
-            "error": "Invalid trek progress"
+            "error": "A completed trek cannot be reopened"
         }), 400
 
-    trek.progress = progress
-    db.session.commit()
+    # Do not complete a trek before its end date.
+    if progress == "Completed" and trek.end_date > date.today():
+        return jsonify({
+            "error": "A trek cannot be completed before its end date"
+        }), 400
+
+    try:
+        trek.progress = progress
+
+        if progress == "Completed":
+            trek.status = "Completed"
+
+            # Complete only active bookings for this trek.
+            Booking.query.filter_by(
+                trek_id=trek.id,
+                booking_status="Booked"
+            ).update(
+                {"booking_status": "Completed"},
+                synchronize_session=False
+            )
+
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        return jsonify({
+            "error": "Could not update trek progress"
+        }), 500
 
     return jsonify({
         "message": "Trek progress updated successfully",
-        "progress": trek.progress
-    })
+        "progress": trek.progress,
+        "status": trek.status
+    }), 200
 
-
-# ---------------- TREKKER APIs (M5) ----------------
-
-# Trekker Dashboard
-@api_bp.route("/trekker/dashboard", methods=["GET"])
-@role_required("Trekker")
-def trekker_dashboard():
-
-    user_id = session["user_id"]
-
-    total_bookings = Booking.query.filter_by(
-        user_id=user_id
-    ).count()
-
-    active_bookings = Booking.query.filter_by(
-        user_id=user_id,
-        booking_status="Booked"
-    ).count()
-
-    available_treks = Trek.query.filter_by(
-        status="Open"
-    ).filter(
-        Trek.available_slots > 0
-    ).count()
-
-    recent_bookings = Booking.query.filter_by(
-        user_id=user_id
-    ).order_by(
-        Booking.booking_date.desc()
-    ).limit(5).all()
-
-    return jsonify({
-        "total_bookings": total_bookings,
-        "active_bookings": active_bookings,
-        "available_treks": available_treks,
-        "recent_bookings": [
-            serialize_booking(booking)
-            for booking in recent_bookings
-        ]
-    })
 
 
 # View and Filter Available Treks
@@ -407,6 +399,67 @@ def trekker_bookings():
         for booking in bookings
     ])
 
+
+# Cancel a Trek Booking
+@api_bp.route("/trekker/bookings/<int:booking_id>/cancel", methods=["PUT"])
+@role_required("Trekker")
+def cancel_booking(booking_id):
+
+    user_id = session["user_id"]
+
+    booking = Booking.query.filter_by(
+        id=booking_id,
+        user_id=user_id
+    ).first()
+
+    if not booking:
+        return jsonify({"error": "Booking not found"}), 404
+
+    if booking.booking_status != "Booked":
+        return jsonify({
+            "error": "Only active bookings can be cancelled"
+        }), 400
+
+    try:
+        # Change status only if the booking is still active.
+        updated_rows = Booking.query.filter_by(
+            id=booking_id,
+            user_id=user_id,
+            booking_status="Booked"
+        ).update(
+            {"booking_status": "Cancelled"},
+            synchronize_session=False
+        )
+
+        if updated_rows == 0:
+            db.session.rollback()
+            return jsonify({
+                "error": "Booking is already cancelled or completed"
+            }), 409
+
+        # Restore exactly one available slot.
+        Trek.query.filter_by(
+            id=booking.trek_id
+        ).update(
+            {
+                "available_slots": Trek.available_slots + 1
+            },
+            synchronize_session=False
+        )
+
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        return jsonify({
+            "error": "Booking cancellation failed"
+        }), 500
+
+    return jsonify({
+        "message": "Booking cancelled successfully",
+        "booking_id": booking_id,
+        "booking_status": "Cancelled"
+    }), 200
 
 # Get Trekker Profile
 @api_bp.route("/trekker/profile", methods=["GET"])

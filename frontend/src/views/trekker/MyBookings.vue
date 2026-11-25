@@ -26,6 +26,7 @@
       </header>
 
       <p v-if="error" class="error">{{ error }}</p>
+      <p v-if="success" class="success">{{ success }}</p>
 
       <section v-if="loading" class="message">
         Loading bookings...
@@ -58,6 +59,15 @@
               <span>Trek: {{ booking.trek_status }}</span>
               <span>Progress: {{ booking.trek_progress }}</span>
             </div>
+
+            <button
+              v-if="booking.booking_status === 'Booked'"
+              class="cancel-btn"
+              :disabled="cancellingId === booking.id"
+              @click="cancelBooking(booking)"
+            >
+              {{ cancellingId === booking.id ? 'Cancelling...' : 'Cancel Booking' }}
+            </button>
           </div>
         </div>
       </section>
@@ -75,6 +85,8 @@ const router = useRouter()
 const bookings = ref([])
 const loading = ref(true)
 const error = ref('')
+const success = ref('')
+const cancellingId = ref(null)
 
 async function fetchBookings() {
   loading.value = true
@@ -88,6 +100,34 @@ async function fetchBookings() {
       err.response?.data?.error || 'Unable to load booking history.'
   } finally {
     loading.value = false
+  }
+}
+
+async function cancelBooking(booking) {
+  const confirmed = window.confirm(
+    `Are you sure you want to cancel your booking for ${booking.trek_name}?`
+  )
+
+  if (!confirmed) return
+
+  cancellingId.value = booking.id
+  error.value = ''
+  success.value = ''
+
+  try {
+    const response = await api.put(
+      `/trekker/bookings/${booking.id}/cancel`
+    )
+
+    success.value =
+      response.data.message || 'Booking cancelled successfully.'
+
+    await fetchBookings()
+  } catch (err) {
+    error.value =
+      err.response?.data?.error || 'Unable to cancel booking.'
+  } finally {
+    cancellingId.value = null
   }
 }
 
@@ -219,12 +259,36 @@ onMounted(fetchBookings)
   font-size: 13px;
 }
 
+.cancel-btn {
+  margin-top: 20px;
+  padding: 11px 16px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #b91c1c;
+}
+
+.cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .message {
   padding: 25px;
 }
 
 .error {
   color: #dc2626;
+  margin-bottom: 20px;
+}
+
+.success {
+  color: #15803d;
   margin-bottom: 20px;
 }
 
