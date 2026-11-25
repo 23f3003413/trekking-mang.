@@ -26,6 +26,11 @@
       </form>
 
       <p v-if="error" class="error">{{ error }}</p>
+
+      <p class="register-link">
+        Don't have an account?
+        <router-link to="/register">Register here</router-link>
+      </p>
     </div>
   </div>
 </template>
@@ -104,5 +109,21 @@ button {
 
 .error {
   color: #dc2626;
+}
+
+.register-link {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #172033;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
 }
 </style>

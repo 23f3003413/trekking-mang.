@@ -4,6 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from extensions import db
 
 
+
 class User(db.Model):
     __tablename__ = "users"
 
@@ -11,6 +12,14 @@ class User(db.Model):
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(256), nullable=False)
+
+    # Personal details
+    phone = db.Column(db.String(20), nullable=True)
+    date_of_birth = db.Column(db.Date, nullable=True)
+    gender = db.Column(db.String(20), nullable=True)
+    address = db.Column(db.Text, nullable=True)
+    emergency_contact = db.Column(db.String(20), nullable=True)
+
     role = db.Column(db.String(20), nullable=False, default="Trekker")
     is_active = db.Column(db.Boolean, nullable=False, default=True)
     created_at = db.Column(
@@ -19,9 +28,9 @@ class User(db.Model):
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(
-        password,
-        method="pbkdf2:sha256"
-)
+            password,
+            method="pbkdf2:sha256"
+        )
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)

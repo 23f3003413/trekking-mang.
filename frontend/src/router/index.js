@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Login from '../views/Login.vue'
+import Register from '../views/Register.vue'
 import AdminDashboard from '../views/admin/AdminDashboard.vue'
 import ManageTreks from '../views/admin/ManageTreks.vue'
 import ManageStaff from '../views/admin/ManageStaff.vue'
@@ -9,6 +10,11 @@ import ManageStatistics from '../views/admin/ManageStatistics.vue'
 import StaffDashboard from '../views/staff/StaffDashboard.vue'
 import StaffManageTreks from '../views/staff/ManageTreks.vue'
 import Participants from '../views/staff/Participants.vue'
+import TrekkerDashboard from '../views/trekker/TrekkerDashboard.vue'
+import BrowseTreks from '../views/trekker/BrowseTreks.vue'
+import MyBookings from '../views/trekker/MyBookings.vue'
+import MyProfile from '../views/trekker/MyProfile.vue'
+import EditProfile from '../views/trekker/EditProfile.vue'
 
 const routes = [
   {
@@ -20,6 +26,12 @@ const routes = [
     name: 'Login',
     component: Login
   },
+  {
+    path: '/register',
+    name: 'Register',
+    component: Register
+  },
+
   {
     path: '/admin',
     name: 'AdminDashboard',
@@ -64,7 +76,32 @@ const routes = [
     path: '/staff/treks/:id/participants',
     name: 'StaffParticipants',
     component: Participants
-  }
+  },
+  {
+    path: '/trekker',
+    name: 'TrekkerDashboard',
+    component: TrekkerDashboard
+  },
+  {
+    path: '/trekker/treks',
+    name: 'BrowseTreks',
+    component: BrowseTreks
+  },
+  {
+    path: '/trekker/bookings',
+    name: 'MyBookings',
+    component: MyBookings
+  },
+  {
+    path: '/trekker/profile',
+    name: 'MyProfile',
+    component: MyProfile
+  },
+  {
+    path: '/trekker/profile/edit',
+    name: 'EditProfile',
+    component: EditProfile
+  },
 ]
 
 const router = createRouter({
