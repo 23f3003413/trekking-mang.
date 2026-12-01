@@ -1,34 +1,50 @@
-# macOS
-.DS_Store
-
-# Local test cookies
-*-cookies.txt
-cookies.txt
-
-# Python virtual environment
-.venv/
-venv/
-
-# Python cache
-__pycache__/
-*.py[cod]
-
-# SQLite database
-backend/*.db
-
-# Environment variables
+# Environment variable
 .env
+backend/.env
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
+.vscode/
 
 # Python
 .venv/
 __pycache__/
-*.py[cod]
+*.pyc
 
-# Database and environment
-backend/*.db
-.env
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+frontend/dist/
+
+# Celery
+celerybeat-schedule
+celerybeat-schedule.*
+
+# Cookies and test credentials
+* cookies.txt
+admincookies.txt
+fulltest_cookies.txt
+trekker_cookies.txt
+trekker_new_cookies.txt
+
+# macOS
 .DS_Store
+
+# Browser cookies and session data
+*cookie*.txt
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+backend/.env
+
+Flask
+Flask-SQLAlchemy
+Flask-Cors
+celery
+redis
+python-dotenv

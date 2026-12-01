@@ -5,6 +5,7 @@ from models import Trek, Booking, User
 from extensions import db
 from datetime import date
 
+
 api_bp = Blueprint("api", __name__)
 
 
@@ -186,7 +187,6 @@ def update_trek_status(trek_id):
     })
 
 
-
 # Update Trek Progress
 @api_bp.route("/staff/treks/<int:trek_id>/progress", methods=["PUT"])
 @role_required("Trek Staff")
@@ -251,6 +251,46 @@ def update_trek_progress(trek_id):
         "status": trek.status
     }), 200
 
+
+# ---------------- TREKKER APIs (M5) ----------------
+
+# Trekker Dashboard
+@api_bp.route("/trekker/dashboard", methods=["GET"])
+@role_required("Trekker")
+def trekker_dashboard():
+
+    user_id = session["user_id"]
+
+    total_bookings = Booking.query.filter_by(
+        user_id=user_id
+    ).count()
+
+    active_bookings = Booking.query.filter_by(
+        user_id=user_id,
+        booking_status="Booked"
+    ).count()
+
+    available_treks = Trek.query.filter_by(
+        status="Open"
+    ).filter(
+        Trek.available_slots > 0
+    ).count()
+
+    recent_bookings = Booking.query.filter_by(
+        user_id=user_id
+    ).order_by(
+        Booking.booking_date.desc()
+    ).limit(5).all()
+
+    return jsonify({
+        "total_bookings": total_bookings,
+        "active_bookings": active_bookings,
+        "available_treks": available_treks,
+        "recent_bookings": [
+            serialize_booking(booking)
+            for booking in recent_bookings
+        ]
+    })
 
 
 # View and Filter Available Treks
@@ -400,7 +440,7 @@ def trekker_bookings():
     ])
 
 
-# Cancel a Trek Booking
+# Cancel a Trek Booking (M6)
 @api_bp.route("/trekker/bookings/<int:booking_id>/cancel", methods=["PUT"])
 @role_required("Trekker")
 def cancel_booking(booking_id):
@@ -461,10 +501,14 @@ def cancel_booking(booking_id):
         "booking_status": "Cancelled"
     }), 200
 
+
+# ---------------- TREKKER PROFILE APIs ----------------
+
 # Get Trekker Profile
 @api_bp.route("/trekker/profile", methods=["GET"])
 @role_required("Trekker")
 def get_trekker_profile():
+
     user = db.session.get(User, session["user_id"])
 
     if not user:
@@ -475,7 +519,10 @@ def get_trekker_profile():
         "name": user.name,
         "email": user.email,
         "phone": user.phone,
-        "date_of_birth": user.date_of_birth.isoformat() if user.date_of_birth else None,
+        "date_of_birth": (
+            user.date_of_birth.isoformat()
+            if user.date_of_birth else None
+        ),
         "gender": user.gender,
         "address": user.address,
         "emergency_contact": user.emergency_contact,
@@ -491,7 +538,9 @@ def update_trekker_profile():
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict) or not data:
-        return jsonify({"error": "Profile update data is required"}), 400
+        return jsonify({
+            "error": "Profile update data is required"
+        }), 400
 
     allowed_fields = {
         "name", "email", "phone", "date_of_birth",
@@ -500,7 +549,9 @@ def update_trekker_profile():
     }
 
     if not set(data).issubset(allowed_fields):
-        return jsonify({"error": "Unknown or unsupported field"}), 400
+        return jsonify({
+            "error": "Unknown or unsupported field"
+        }), 400
 
     user = db.session.get(User, session["user_id"])
 
@@ -509,12 +560,15 @@ def update_trekker_profile():
 
     if "name" in data:
         name = data["name"]
+
         if not isinstance(name, str) or not name.strip():
             return jsonify({"error": "Name cannot be empty"}), 400
+
         user.name = name.strip()
 
     if "email" in data:
         email = data["email"]
+
         if not isinstance(email, str) or not email.strip():
             return jsonify({"error": "Valid email is required"}), 400
 
@@ -538,7 +592,11 @@ def update_trekker_profile():
             if value is not None and not isinstance(value, str):
                 return jsonify({"error": f"Invalid {field}"}), 400
 
-            setattr(user, field, value.strip() if value and value.strip() else None)
+            setattr(
+                user,
+                field,
+                value.strip() if value and value.strip() else None
+            )
 
     if "date_of_birth" in data:
         dob = data["date_of_birth"]
@@ -560,7 +618,9 @@ def update_trekker_profile():
     if current_password is not None or new_password is not None:
 
         if not isinstance(current_password, str) or not current_password:
-            return jsonify({"error": "Current password is required"}), 400
+            return jsonify({
+                "error": "Current password is required"
+            }), 400
 
         if not isinstance(new_password, str) or len(new_password) < 8:
             return jsonify({
@@ -578,7 +638,9 @@ def update_trekker_profile():
         db.session.commit()
     except Exception:
         db.session.rollback()
-        return jsonify({"error": "Profile could not be updated"}), 500
+        return jsonify({
+            "error": "Profile could not be updated"
+        }), 500
 
     return jsonify({
         "message": "Profile updated successfully",
@@ -587,10 +649,48 @@ def update_trekker_profile():
             "name": user.name,
             "email": user.email,
             "phone": user.phone,
-            "date_of_birth": user.date_of_birth.isoformat() if user.date_of_birth else None,
+            "date_of_birth": (
+                user.date_of_birth.isoformat()
+                if user.date_of_birth else None
+            ),
             "gender": user.gender,
             "address": user.address,
             "emergency_contact": user.emergency_contact,
             "role": user.role
         }
     }), 200
+
+
+# ---------------- CSV BOOKING EXPORT (M7) ----------------
+
+@api_bp.route("/trekker/bookings/export", methods=["POST"])
+@role_required("Trekker")
+def request_booking_export():
+
+    user = db.session.get(User, session["user_id"])
+
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    try:
+        from tasks import export_booking_history
+
+        task = export_booking_history.delay(
+            user.id,
+            user.email
+        )
+
+        return jsonify({
+            "message": (
+                "Your CSV export has been queued. "
+                "You will receive it by email when ready."
+            ),
+            "task_id": task.id
+        }), 202
+
+    except Exception as error:
+        print(f"Export request failed: {error}")
+
+        return jsonify({
+            "error": "Unable to start booking history export"
+        }), 500

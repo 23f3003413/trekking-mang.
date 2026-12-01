@@ -35,6 +35,9 @@ from admin_routes import admin_bp
 app.register_blueprint(auth_bp, url_prefix="/api/auth")
 app.register_blueprint(api_bp, url_prefix="/api")
 app.register_blueprint(admin_bp, url_prefix="/api/admin")
+from celery_app import make_celery
+
+celery = make_celery(app)
 @app.route("/")
 def home():
     return {"message": "Trekking Management API is running"}

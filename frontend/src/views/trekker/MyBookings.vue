@@ -33,11 +33,23 @@
       </section>
 
       <section v-else>
-        <h2>Booking History ({{ bookings.length }})</h2>
+        <div class="history-header">
+          <h2>Booking History ({{ bookings.length }})</h2>
+
+          <button
+            class="export-btn"
+            :disabled="exporting"
+            @click="exportBookings"
+          >
+            {{ exporting ? 'Requesting Export...' : 'Export Booking History (CSV)' }}
+          </button>
+        </div>
 
         <div v-if="bookings.length === 0" class="message">
           You have not booked any treks yet.
-          <router-link to="/trekker/treks">Browse available treks</router-link>
+          <router-link to="/trekker/treks">
+            Browse available treks
+          </router-link>
         </div>
 
         <div v-else class="booking-grid">
@@ -87,6 +99,7 @@ const loading = ref(true)
 const error = ref('')
 const success = ref('')
 const cancellingId = ref(null)
+const exporting = ref(false)
 
 async function fetchBookings() {
   loading.value = true
@@ -128,6 +141,24 @@ async function cancelBooking(booking) {
       err.response?.data?.error || 'Unable to cancel booking.'
   } finally {
     cancellingId.value = null
+  }
+}
+
+async function exportBookings() {
+  exporting.value = true
+  error.value = ''
+  success.value = ''
+
+  try {
+    const response = await api.post('/trekker/bookings/export')
+
+    success.value =
+      response.data.message || 'CSV export request submitted.'
+  } catch (err) {
+    error.value =
+      err.response?.data?.error || 'Unable to request CSV export.'
+  } finally {
+    exporting.value = false
   }
 }
 
@@ -223,6 +254,37 @@ onMounted(fetchBookings)
   margin: 0;
 }
 
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.history-header h2 {
+  margin: 0;
+}
+
+.export-btn {
+  padding: 11px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.export-btn:hover {
+  background: #1d4ed8;
+}
+
+.export-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .booking-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -309,6 +371,11 @@ onMounted(fetchBookings)
 
   .main-content {
     padding: 20px;
+  }
+
+  .history-header {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 </style>
