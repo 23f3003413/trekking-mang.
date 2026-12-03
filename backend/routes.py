@@ -4,7 +4,12 @@ from decorators import role_required
 from models import Trek, Booking, User
 from extensions import db
 from datetime import date
-
+from cache_service import (
+    make_trek_cache_key,
+    get_cached_data,
+    set_cached_data,
+    invalidate_trek_cache
+)
 
 api_bp = Blueprint("api", __name__)
 
@@ -153,6 +158,7 @@ def update_trek_slots(trek_id):
 
     trek.available_slots = slots
     db.session.commit()
+    invalidate_trek_cache()
 
     return jsonify({
         "message": "Available slots updated successfully",
@@ -180,6 +186,7 @@ def update_trek_status(trek_id):
 
     trek.status = status
     db.session.commit()
+    invalidate_trek_cache()
 
     return jsonify({
         "message": "Trek status updated successfully",
@@ -238,6 +245,7 @@ def update_trek_progress(trek_id):
             )
 
         db.session.commit()
+        invalidate_trek_cache()
 
     except Exception:
         db.session.rollback()
@@ -297,27 +305,12 @@ def trekker_dashboard():
 @api_bp.route("/trekker/treks", methods=["GET"])
 @role_required("Trekker")
 def trekker_treks():
-
-    treks = Trek.query.filter_by(
-        status="Open"
-    ).filter(
-        Trek.available_slots > 0
-    )
-
     difficulty = request.args.get("difficulty")
-    location = request.args.get("location")
+    location = request.args.get("location")                 
     duration = request.args.get("duration")
     search = request.args.get("search")
 
-    if difficulty:
-        treks = treks.filter(
-            Trek.difficulty == difficulty
-        )
-
-    if location:
-        treks = treks.filter(
-            Trek.location.ilike(f"%{location.strip()}%")
-        )
+    duration_value = None
 
     if duration:
         try:
@@ -329,6 +322,40 @@ def trekker_treks():
                 "error": "Duration must be a positive integer"
             }), 400
 
+    # Generate a separate cache key for each filter combination.
+    filters = {
+        "difficulty": difficulty or "",
+        "location": location.strip() if location else "",
+        "duration": duration_value or "",
+        "search": search.strip() if search else ""
+    }
+
+    cache_key = make_trek_cache_key(filters)
+
+    # Check Redis before querying the database.
+    cached_treks = get_cached_data(cache_key)
+
+    if cached_treks is not None:
+        return jsonify(cached_treks)
+
+    # Cache miss: fetch data from the database.
+    treks = Trek.query.filter_by(
+        status="Open"
+    ).filter(
+        Trek.available_slots > 0
+    )
+
+    if difficulty:
+        treks = treks.filter(
+            Trek.difficulty == difficulty
+        )
+
+    if location:
+        treks = treks.filter(
+            Trek.location.ilike(f"%{location.strip()}%")
+        )
+
+    if duration_value is not None:
         treks = treks.filter(
             Trek.duration == duration_value
         )
@@ -340,10 +367,16 @@ def trekker_treks():
 
     treks = treks.order_by(Trek.start_date).all()
 
-    return jsonify([
+    result = [
         serialize_trek(trek)
         for trek in treks
-    ])
+    ]
+
+    # Store the result in Redis.
+    set_cached_data(cache_key, result)
+
+    return jsonify(result)
+
 
 
 # Book a Trek
@@ -411,6 +444,7 @@ def book_trek():
     try:
         db.session.add(booking)
         db.session.commit()
+        invalidate_trek_cache()
     except Exception:
         db.session.rollback()
         return jsonify({
@@ -488,6 +522,7 @@ def cancel_booking(booking_id):
         )
 
         db.session.commit()
+        invalidate_trek_cache()
 
     except Exception:
         db.session.rollback()

@@ -3,6 +3,7 @@ from decorators import role_required
 from extensions import db
 from models import User , StaffProfile , Trek , Booking
 from datetime import date
+from cache_service import invalidate_trek_cache
 
 admin_bp = Blueprint("admin", __name__)
 
@@ -247,6 +248,7 @@ def create_trek():
     try:
         db.session.add(trek)
         db.session.commit()
+        invalidate_trek_cache()
     except Exception:
         db.session.rollback()
         return jsonify({"error": "Could not create trek"}), 500
@@ -362,6 +364,7 @@ def update_trek(trek_id):
 
     try:
         db.session.commit()
+        invalidate_trek_cache()
     except Exception:
         db.session.rollback()
         return jsonify({"error": "Could not update trek"}), 500
@@ -390,6 +393,7 @@ def delete_trek(trek_id):
     try:
         db.session.delete(trek)
         db.session.commit()
+        invalidate_trek_cache() 
     except Exception:
         db.session.rollback()
         return jsonify({"error": "Could not delete trek"}), 500
