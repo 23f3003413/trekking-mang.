@@ -1,6 +1,6 @@
 
 <template>
-  <div class="dashboard">
+  <div class="dashboard theme-trekker">
     <aside class="sidebar">
       <h2>TrekManager</h2>
 
@@ -178,23 +178,26 @@ async function logout() {
 onMounted(fetchBookings)
 </script>
 
+
 <style scoped>
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
+  background: #FFF7ED;
   color: #1e293b;
   font-family: Arial, sans-serif;
 }
 
+/* Sidebar */
 .sidebar {
   width: 240px;
-  background: #172033;
+  background: #431D0D;
   color: white;
   padding: 25px 18px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  border-right: 3px solid #EA580C;
 }
 
 .sidebar h2 {
@@ -209,7 +212,7 @@ onMounted(fetchBookings)
 }
 
 .sidebar nav a {
-  color: #cbd5e1;
+  color: #FED7AA;
   text-decoration: none;
   padding: 12px;
   border-radius: 6px;
@@ -217,13 +220,13 @@ onMounted(fetchBookings)
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-  background: #334155;
+  background: #EA580C;
   color: white;
 }
 
 .sidebar-footer {
   margin-top: auto;
-  color: #94a3b8;
+  color: #FDBA74;
   font-size: 13px;
   display: flex;
   flex-direction: column;
@@ -232,13 +235,23 @@ onMounted(fetchBookings)
 
 .sidebar-footer button {
   padding: 10px;
+  background: #EA580C;
+  color: white;
+  border: none;
+  border-radius: 5px;
   cursor: pointer;
 }
 
+.sidebar-footer button:hover {
+  background: #C2410C;
+}
+
+/* Main Content */
 .main-content {
   flex: 1;
   padding: 35px;
   min-width: 0;
+  background: #FFF7ED;
 }
 
 .topbar {
@@ -247,6 +260,7 @@ onMounted(fetchBookings)
 
 .topbar h1 {
   margin: 0 0 8px;
+  color: #431D0D;
 }
 
 .topbar p {
@@ -254,112 +268,114 @@ onMounted(fetchBookings)
   margin: 0;
 }
 
-.history-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.history-header h2 {
-  margin: 0;
-}
-
-.export-btn {
-  padding: 11px 16px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.export-btn:hover {
-  background: #1d4ed8;
-}
-
-.export-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.booking-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.booking-card {
+/* Profile Cards */
+.profile-card {
   background: white;
-  padding: 24px;
+  padding: 25px;
   border-radius: 10px;
+  margin-bottom: 25px;
+  max-width: 750px;
+  border-top: 3px solid #FB923C;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.booking-card h3 {
+.profile-card h2 {
   margin-top: 0;
+  font-size: 20px;
+  color: #431D0D;
 }
 
-.booking-card p {
-  color: #475569;
-  font-size: 14px;
-}
-
-.status-list {
+.card-heading {
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 18px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
 }
 
-.status-list span {
-  background: #f1f5f9;
-  padding: 9px;
-  border-radius: 5px;
-  font-size: 13px;
-}
-
-.cancel-btn {
-  margin-top: 20px;
-  padding: 11px 16px;
-  background: #dc2626;
+.card-heading button,
+.profile-card form button {
+  padding: 12px 18px;
+  background: #EA580C;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 5px;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-.cancel-btn:hover {
-  background: #b91c1c;
+.card-heading button:hover,
+.profile-card form button:hover {
+  background: #C2410C;
 }
 
-.cancel-btn:disabled {
+/* Profile Details */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.details-grid label,
+.profile-card label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #9A3412;
+}
+
+.details-grid p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  color: #334155;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Password Form */
+.profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-card input {
+  padding: 12px;
+  border: 1px solid #FED7AA;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  background: white;
+  color: #1e293b;
+}
+
+.profile-card input:focus {
+  outline: none;
+  border-color: #EA580C;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+.profile-card form button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.message {
-  padding: 25px;
+/* Messages */
+.success {
+  color: #15803d;
 }
 
 .error {
   color: #dc2626;
-  margin-bottom: 20px;
 }
 
-.success {
-  color: #15803d;
-  margin-bottom: 20px;
+.message {
+  padding: 25px;
+  background: white;
+  border-radius: 8px;
 }
 
-@media (max-width: 900px) {
-  .booking-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* Responsive */
 @media (max-width: 600px) {
   .dashboard {
     flex-direction: column;
@@ -373,7 +389,15 @@ onMounted(fetchBookings)
     padding: 20px;
   }
 
-  .history-header {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .card-heading {
     align-items: flex-start;
     flex-direction: column;
   }

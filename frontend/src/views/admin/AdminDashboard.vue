@@ -1,32 +1,53 @@
 
 <template>
-  <div class="dashboard">
+  <div class="dashboard theme-admin">
+
     <!-- Sidebar -->
     <aside class="sidebar">
       <h2>TrekManager</h2>
 
       <nav>
-        <router-link class="active" to="/admin">
+        <router-link to="/admin" exact-active-class="active">
           Dashboard
         </router-link>
 
-        <router-link to="/admin/treks">
+        <router-link to="/admin/treks" active-class="active">
           Manage Treks
         </router-link>
 
-        <router-link to="/admin/staff">Manage Staff</router-link>
-        <router-link to="/admin/users">Manage Users</router-link>
-        <router-link to="/admin/bookings">Bookings</router-link>
-        <router-link to="/admin/statistics">Statistics</router-link>
+        <router-link to="/admin/staff" active-class="active">
+          Manage Staff
+        </router-link>
+
+        <router-link to="/admin/users" active-class="active">
+          Manage Users
+        </router-link>
+
+        <router-link to="/admin/bookings" active-class="active">
+          Bookings
+        </router-link>
+
+        <router-link to="/admin/statistics" active-class="active">
+          Statistics
+        </router-link>
       </nav>
 
       <div class="sidebar-footer">
-        Admin Panel
+        <span>Admin Panel</span>
+
+        <button
+          class="logout-button"
+          @click="logout"
+          :disabled="loggingOut"
+        >
+          {{ loggingOut ? 'Logging out...' : 'Logout' }}
+        </button>
       </div>
     </aside>
 
     <!-- Main Content -->
     <main class="main-content">
+
       <header class="topbar">
         <div>
           <h1>Admin Dashboard</h1>
@@ -46,8 +67,10 @@
       </section>
 
       <template v-else>
+
         <!-- Statistics Cards -->
         <section class="stats-grid">
+
           <div class="stat-card">
             <span>Total Treks</span>
             <h2>{{ dashboard.total_treks }}</h2>
@@ -67,6 +90,7 @@
             <span>Total Bookings</span>
             <h2>{{ dashboard.total_bookings }}</h2>
           </div>
+
         </section>
 
         <!-- Trek Status -->
@@ -74,6 +98,7 @@
           <h2>Trek Status Overview</h2>
 
           <div class="status-grid">
+
             <div
               v-for="(count, status) in statistics.trek_status"
               :key="status"
@@ -82,6 +107,7 @@
               <span>{{ status }}</span>
               <strong>{{ count }}</strong>
             </div>
+
           </div>
         </section>
 
@@ -90,6 +116,7 @@
           <h2>Booking Status Overview</h2>
 
           <div class="status-grid">
+
             <div
               v-for="(count, status) in statistics.booking_status"
               :key="status"
@@ -98,8 +125,10 @@
               <span>{{ status }}</span>
               <strong>{{ count }}</strong>
             </div>
+
           </div>
         </section>
+
       </template>
     </main>
   </div>
@@ -107,15 +136,20 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import api from '../../services/api'
 
+const router = useRouter()
+
 const dashboard = ref({})
+
 const statistics = ref({
   trek_status: {},
   booking_status: {}
 })
 
 const loading = ref(true)
+const loggingOut = ref(false)
 const error = ref('')
 
 async function fetchDashboard() {
@@ -134,10 +168,35 @@ async function fetchDashboard() {
 
   } catch (err) {
     error.value =
+      err.response?.data?.error ||
       err.response?.data?.message ||
       'Unable to load dashboard data. Please try again.'
+
   } finally {
     loading.value = false
+  }
+}
+
+async function logout() {
+  if (loggingOut.value) return
+
+  loggingOut.value = true
+  error.value = ''
+
+  try {
+    await api.post('/auth/logout')
+    await router.replace('/login')
+
+  } catch (err) {
+    console.error(
+      'Logout failed:',
+      err.response?.data || err.message
+    )
+
+    error.value = 'Unable to logout. Please try again.'
+
+  } finally {
+    loggingOut.value = false
   }
 }
 
@@ -145,14 +204,6 @@ onMounted(fetchDashboard)
 </script>
 
 <style scoped>
-
-.sidebar nav a {
-  display: block;
-  color: #cbd5e1;
-  text-decoration: none;
-  padding: 12px;
-  border-radius: 6px;
-}
 .dashboard {
   display: flex;
   min-height: 100vh;
@@ -161,6 +212,7 @@ onMounted(fetchDashboard)
   font-family: Arial, sans-serif;
 }
 
+/* Sidebar */
 .sidebar {
   width: 240px;
   background: #172033;
@@ -168,6 +220,7 @@ onMounted(fetchDashboard)
   padding: 25px 18px;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 }
 
 .sidebar h2 {
@@ -182,6 +235,7 @@ onMounted(fetchDashboard)
 }
 
 .sidebar nav a {
+  display: block;
   color: #cbd5e1;
   text-decoration: none;
   padding: 12px;
@@ -194,12 +248,37 @@ onMounted(fetchDashboard)
   color: white;
 }
 
+/* Sidebar Footer */
 .sidebar-footer {
   margin-top: auto;
   color: #94a3b8;
   font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
+.logout-button {
+  background: #334155;
+  color: white;
+  border: none;
+  padding: 11px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+}
+
+.logout-button:hover {
+  background: #475569;
+}
+
+.logout-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Main Content */
 .main-content {
   flex: 1;
   padding: 35px;
@@ -231,6 +310,7 @@ onMounted(fetchDashboard)
   font-size: 13px;
 }
 
+/* Statistics */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -257,6 +337,7 @@ onMounted(fetchDashboard)
   color: #172033;
 }
 
+/* Status Overview */
 .details-section {
   margin-top: 35px;
 }
@@ -279,6 +360,7 @@ onMounted(fetchDashboard)
   font-size: 25px;
 }
 
+/* Messages */
 .message {
   padding: 30px;
 }
@@ -294,6 +376,7 @@ onMounted(fetchDashboard)
   cursor: pointer;
 }
 
+/* Responsive */
 @media (max-width: 900px) {
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);

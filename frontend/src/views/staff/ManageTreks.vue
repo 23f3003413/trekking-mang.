@@ -1,6 +1,6 @@
 
 <template>
-  <div class="dashboard">
+  <div class="dashboard theme-staff">
 
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -14,7 +14,13 @@
         <router-link to="/staff/treks" exact-active-class="active">
           Manage Treks
         </router-link>
+
+        <router-link to="/staff/profile">
+        My Profile
+        </router-link>
       </nav>
+
+
 
       <div class="sidebar-footer">
         Staff Panel
@@ -253,23 +259,26 @@ export default {
 }
 </script>
 
+
 <style scoped>
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
+  background: #f5f3ff;
   color: #1e293b;
   font-family: Arial, sans-serif;
 }
 
+/* Sidebar */
 .sidebar {
   width: 240px;
-  background: #172033;
+  background: #261638;
   color: white;
   padding: 25px 18px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  border-right: 3px solid #7c3aed;
 }
 
 .sidebar h2 {
@@ -284,28 +293,31 @@ export default {
 }
 
 .sidebar nav a {
-  color: #cbd5e1;
+  color: #ddd6fe;
   text-decoration: none;
   padding: 12px;
   border-radius: 6px;
+  transition: background 0.2s ease;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-  background: #334155;
+  background: #7c3aed;
   color: white;
 }
 
 .sidebar-footer {
   margin-top: auto;
-  color: #94a3b8;
+  color: #c4b5fd;
   font-size: 13px;
 }
 
+/* Main content */
 .main-content {
   flex: 1;
   padding: 35px;
   min-width: 0;
+  background: #f5f3ff;
 }
 
 .topbar {
@@ -317,7 +329,7 @@ export default {
 
 .topbar h1 {
   margin: 0 0 8px;
-  color: #172033;
+  color: #261638;
 }
 
 .topbar p {
@@ -325,14 +337,17 @@ export default {
   margin: 0;
 }
 
+/* Staff badge */
 .staff-label {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #ede9fe;
+  color: #6d28d9;
   padding: 9px 15px;
   border-radius: 20px;
   font-size: 13px;
+  font-weight: 600;
 }
 
+/* Trek cards */
 .trek-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -343,6 +358,7 @@ export default {
   background: white;
   padding: 24px;
   border-radius: 10px;
+  border-top: 3px solid #8b5cf6;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
@@ -355,6 +371,7 @@ export default {
 .trek-header h2 {
   margin: 0 0 8px;
   font-size: 21px;
+  color: #4c1d95;
 }
 
 .trek-header p {
@@ -363,7 +380,8 @@ export default {
 }
 
 .trek-id {
-  background: #f1f5f9;
+  background: #ede9fe;
+  color: #6d28d9;
   padding: 7px 10px;
   border-radius: 5px;
   font-size: 12px;
@@ -379,12 +397,14 @@ export default {
   margin: 12px 0;
 }
 
+/* Dividers */
 .divider {
   height: 1px;
-  background: #e2e8f0;
+  background: #ddd6fe;
   margin: 20px 0;
 }
 
+/* Forms */
 .form-section {
   margin: 20px 0;
 }
@@ -394,6 +414,7 @@ export default {
   font-weight: bold;
   font-size: 14px;
   margin-bottom: 10px;
+  color: #312e45;
 }
 
 .control-row {
@@ -405,20 +426,35 @@ export default {
 input,
 select {
   padding: 10px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #c4b5fd;
   border-radius: 5px;
   min-width: 100px;
   background: white;
+  color: #1e293b;
 }
 
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+/* Buttons */
 .control-row button,
 .back-button {
-  background: #172033;
+  background: #7c3aed;
   color: white;
   border: none;
   padding: 10px 15px;
   border-radius: 5px;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.control-row button:hover,
+.back-button:hover {
+  background: #6d28d9;
 }
 
 button:disabled {
@@ -426,20 +462,28 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Participants link */
 .participant-link {
   display: inline-block;
-  background: #172033;
+  background: #7c3aed;
   color: white;
   padding: 10px 15px;
   text-decoration: none;
   border-radius: 5px;
   font-size: 14px;
+  transition: background 0.2s ease;
 }
 
+.participant-link:hover {
+  background: #6d28d9;
+}
+
+/* Back button */
 .back-button {
   margin-top: 25px;
 }
 
+/* Messages */
 .success-message {
   background: #dcfce7;
   color: #166534;
@@ -456,6 +500,11 @@ button:disabled {
 .error-message button {
   margin-left: 10px;
   padding: 8px 14px;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
 .message {
@@ -464,6 +513,7 @@ button:disabled {
   border-radius: 8px;
 }
 
+/* Responsive layout */
 @media (max-width: 1000px) {
   .trek-grid {
     grid-template-columns: 1fr;

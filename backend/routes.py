@@ -1,7 +1,7 @@
 
 from flask import Blueprint, jsonify, request, session
 from decorators import role_required
-from models import Trek, Booking, User
+from models import Trek, Booking, User, StaffProfile
 from extensions import db
 from datetime import date
 from cache_service import (
@@ -260,6 +260,200 @@ def update_trek_progress(trek_id):
     }), 200
 
 
+# ---------------- STAFF PROFILE APIs ----------------
+
+def serialize_staff_profile(user, profile):
+    today = date.today()
+
+    age = None
+    if user.date_of_birth:
+        age = (
+            today.year - user.date_of_birth.year
+            - (
+                (today.month, today.day)
+                < (user.date_of_birth.month, user.date_of_birth.day)
+            )
+        )
+
+    return {
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+        "phone": profile.phone,
+        "date_of_birth": (
+            user.date_of_birth.isoformat()
+            if user.date_of_birth else None
+        ),
+        "age": age,
+        "experience_years": profile.experience_years,
+        "specialization": profile.specialization,
+        "role": user.role
+    }
+
+
+# Get Staff Profile
+@api_bp.route("/staff/profile", methods=["GET"])
+@role_required("Trek Staff")
+def get_staff_profile():
+
+    user = db.session.get(User, session["user_id"])
+
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    profile = StaffProfile.query.filter_by(
+        user_id=user.id
+    ).first()
+
+    if not profile:
+        return jsonify({"error": "Staff profile not found"}), 404
+
+    return jsonify(serialize_staff_profile(user, profile)), 200
+
+
+# Update Staff Profile
+@api_bp.route("/staff/profile", methods=["PUT"])
+@role_required("Trek Staff")
+def update_staff_profile():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict) or not data:
+        return jsonify({
+            "error": "Profile update data is required"
+        }), 400
+
+    allowed_fields = {
+        "phone",
+        "date_of_birth",
+        "experience_years",
+        "specialization",
+        "current_password",
+        "new_password"
+    }
+
+    if not set(data).issubset(allowed_fields):
+        return jsonify({
+            "error": "Unknown or unsupported field"
+        }), 400
+
+    user = db.session.get(User, session["user_id"])
+
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    profile = StaffProfile.query.filter_by(
+        user_id=user.id
+    ).first()
+
+    if not profile:
+        return jsonify({"error": "Staff profile not found"}), 404
+
+    # Update phone
+    if "phone" in data:
+        phone = data["phone"]
+
+        if phone is not None and not isinstance(phone, str):
+            return jsonify({"error": "Invalid phone number"}), 400
+
+        profile.phone = (
+            phone.strip() if phone and phone.strip() else None
+        )
+
+    # Update date of birth
+    if "date_of_birth" in data:
+        dob = data["date_of_birth"]
+
+        if dob is None or dob == "":
+            user.date_of_birth = None
+        else:
+            if not isinstance(dob, str):
+                return jsonify({
+                    "error": "Invalid date of birth"
+                }), 400
+
+            try:
+                parsed_dob = date.fromisoformat(dob)
+            except ValueError:
+                return jsonify({
+                    "error": "Date of birth must be in YYYY-MM-DD format"
+                }), 400
+
+            if parsed_dob > date.today():
+                return jsonify({
+                    "error": "Date of birth cannot be in the future"
+                }), 400
+
+            user.date_of_birth = parsed_dob
+
+    # Update experience
+    if "experience_years" in data:
+        experience = data["experience_years"]
+
+        if (
+            isinstance(experience, bool)
+            or not isinstance(experience, int)
+            or experience < 0
+        ):
+            return jsonify({
+                "error": "Experience must be a non-negative integer"
+            }), 400
+
+        profile.experience_years = experience
+
+    # Update specialization
+    if "specialization" in data:
+        specialization = data["specialization"]
+
+        if specialization is not None and not isinstance(specialization, str):
+            return jsonify({
+                "error": "Invalid specialization"
+            }), 400
+
+        profile.specialization = (
+            specialization.strip()
+            if specialization and specialization.strip()
+            else None
+        )
+
+    # Change password
+    current_password = data.get("current_password")
+    new_password = data.get("new_password")
+
+    if current_password is not None or new_password is not None:
+
+        if not isinstance(current_password, str) or not current_password:
+            return jsonify({
+                "error": "Current password is required"
+            }), 400
+
+        if not isinstance(new_password, str) or len(new_password) < 8:
+            return jsonify({
+                "error": "New password must be at least 8 characters"
+            }), 400
+
+        if not user.check_password(current_password):
+            return jsonify({
+                "error": "Current password is incorrect"
+            }), 400
+
+        user.set_password(new_password)
+
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return jsonify({
+            "error": "Profile could not be updated"
+        }), 500
+
+    return jsonify({
+        "message": "Staff profile updated successfully",
+        "user": serialize_staff_profile(user, profile)
+    }), 200
+
+
+
 # ---------------- TREKKER APIs (M5) ----------------
 
 # Trekker Dashboard
@@ -306,7 +500,7 @@ def trekker_dashboard():
 @role_required("Trekker")
 def trekker_treks():
     difficulty = request.args.get("difficulty")
-    location = request.args.get("location")                 
+    location = request.args.get("location")
     duration = request.args.get("duration")
     search = request.args.get("search")
 

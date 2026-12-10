@@ -1,6 +1,6 @@
 
 <template>
-  <div class="dashboard">
+  <div class="dashboard theme-trekker">
     <aside class="sidebar">
       <h2>TrekManager</h2>
 
@@ -144,17 +144,19 @@ onMounted(fetchDashboard)
 </script>
 
 <style scoped>
+
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
+  background: #fff7ed;
   color: #1e293b;
   font-family: Arial, sans-serif;
 }
 
+/* Sidebar */
 .sidebar {
   width: 240px;
-  background: #172033;
+  background: #292018;
   color: white;
   padding: 25px 18px;
   display: flex;
@@ -174,21 +176,22 @@ onMounted(fetchDashboard)
 }
 
 .sidebar nav a {
-  color: #cbd5e1;
+  color: #fed7aa;
   text-decoration: none;
   padding: 12px;
   border-radius: 6px;
+  transition: 0.2s;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-  background: #334155;
+  background: #c2410c;
   color: white;
 }
 
 .sidebar-footer {
   margin-top: auto;
-  color: #94a3b8;
+  color: #fdba74;
   font-size: 13px;
   display: flex;
   flex-direction: column;
@@ -196,10 +199,22 @@ onMounted(fetchDashboard)
 }
 
 .sidebar-footer button {
-  padding: 10px;
+  background: #9a3412;
+  color: white;
+  border: none;
+  padding: 11px 14px;
+  border-radius: 6px;
   cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  transition: 0.2s;
 }
 
+.sidebar-footer button:hover {
+  background: #c2410c;
+}
+
+/* Main Content */
 .main-content {
   flex: 1;
   padding: 35px;
@@ -215,21 +230,24 @@ onMounted(fetchDashboard)
 
 .topbar h1 {
   margin: 0 0 8px;
+  color: #292018;
 }
 
 .topbar p {
-  color: #64748b;
+  color: #78716c;
   margin: 0;
 }
 
 .role-label {
-  background: #dcfce7;
-  color: #15803d;
+  background: #ffedd5;
+  color: #c2410c;
   padding: 9px 15px;
   border-radius: 20px;
   font-size: 13px;
+  font-weight: 600;
 }
 
+/* Statistics */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -241,21 +259,28 @@ onMounted(fetchDashboard)
   background: white;
   padding: 24px;
   border-radius: 10px;
+  border-top: 3px solid #f97316;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .stat-card span {
-  color: #64748b;
+  color: #78716c;
   font-size: 14px;
 }
 
 .stat-card h2 {
   font-size: 32px;
   margin: 15px 0 0;
+  color: #c2410c;
 }
 
+/* Bookings */
 .details-section {
   margin-top: 35px;
+}
+
+.details-section h2 {
+  color: #292018;
 }
 
 .booking-grid {
@@ -266,10 +291,11 @@ onMounted(fetchDashboard)
 
 .booking-card h3 {
   margin-top: 0;
+  color: #9a3412;
 }
 
 .booking-card p {
-  color: #475569;
+  color: #57534e;
   font-size: 14px;
 }
 
@@ -281,7 +307,8 @@ onMounted(fetchDashboard)
 }
 
 .booking-status span {
-  background: #f1f5f9;
+  background: #ffedd5;
+  color: #9a3412;
   padding: 8px;
   border-radius: 5px;
   font-size: 12px;
@@ -290,10 +317,17 @@ onMounted(fetchDashboard)
 .view-link {
   display: inline-block;
   margin-top: 20px;
-  color: #1d4ed8;
+  color: #ea580c;
+  font-weight: 600;
   text-decoration: none;
 }
 
+.view-link:hover {
+  color: #9a3412;
+  text-decoration: underline;
+}
+
+/* Messages */
 .message {
   padding: 25px;
 }
@@ -309,6 +343,7 @@ onMounted(fetchDashboard)
   cursor: pointer;
 }
 
+/* Responsive */
 @media (max-width: 900px) {
   .booking-grid {
     grid-template-columns: 1fr;
@@ -338,5 +373,6 @@ onMounted(fetchDashboard)
     grid-template-columns: 1fr;
   }
 }
+
 </style>
 

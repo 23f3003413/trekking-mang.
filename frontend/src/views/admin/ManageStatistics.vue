@@ -1,6 +1,6 @@
 
 <template>
-  <div class="trek-layout">
+  <div class="trek-layout theme-admin">
 
     <aside class="sidebar">
       <h2>TrekManager</h2>

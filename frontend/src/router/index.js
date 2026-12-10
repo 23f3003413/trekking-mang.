@@ -15,6 +15,7 @@ import BrowseTreks from '../views/trekker/BrowseTreks.vue'
 import MyBookings from '../views/trekker/MyBookings.vue'
 import MyProfile from '../views/trekker/MyProfile.vue'
 import EditProfile from '../views/trekker/EditProfile.vue'
+import StaffProfile from '../views/staff/StaffProfile.vue'
 
 const routes = [
   {
@@ -71,6 +72,11 @@ const routes = [
     path: '/staff/treks',
     name: 'StaffManageTreks',
     component: StaffManageTreks
+  },
+  {
+    path: '/staff/profile',
+    name: 'StaffProfile',
+    component: StaffProfile
   },
   {
     path: '/staff/treks/:id/participants',

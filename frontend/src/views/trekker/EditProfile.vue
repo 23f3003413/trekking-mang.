@@ -1,6 +1,6 @@
 
 <template>
-  <div class="dashboard">
+  <div class="dashboard theme-trekker">
     <aside class="sidebar">
       <h2>TrekManager</h2>
       <nav>
@@ -139,84 +139,212 @@ async function logout() {
 onMounted(fetchProfile)
 </script>
 
+
 <style scoped>
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
+  background: #FFF7ED;
   color: #1e293b;
   font-family: Arial, sans-serif;
 }
+
+/* Sidebar */
 .sidebar {
   width: 240px;
-  background: #172033;
+  background: #431D0D;
   color: white;
   padding: 25px 18px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  border-right: 3px solid #EA580C;
 }
-.sidebar h2 { margin-bottom: 35px; font-size: 23px; }
-.sidebar nav { display: flex; flex-direction: column; gap: 10px; }
+
+.sidebar h2 {
+  margin-bottom: 35px;
+  font-size: 23px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .sidebar nav a {
-  color: #cbd5e1;
+  color: #FED7AA;
   text-decoration: none;
   padding: 12px;
   border-radius: 6px;
 }
-.sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: white; }
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #EA580C;
+  color: white;
+}
+
 .sidebar-footer {
   margin-top: auto;
-  color: #94a3b8;
+  color: #FDBA74;
   font-size: 13px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.sidebar-footer button { padding: 10px; cursor: pointer; }
-.main-content { flex: 1; padding: 35px; min-width: 0; }
-.topbar { margin-bottom: 30px; }
-.topbar h1 { margin: 0 0 8px; }
-.topbar p { color: #64748b; margin: 0; }
+
+.sidebar-footer button {
+  padding: 10px;
+  background: #EA580C;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.sidebar-footer button:hover {
+  background: #C2410C;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 35px;
+  min-width: 0;
+  background: #FFF7ED;
+}
+
+.topbar {
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  margin: 0 0 8px;
+  color: #431D0D;
+}
+
+.topbar p {
+  color: #64748b;
+  margin: 0;
+}
+
+/* Profile Card */
 .profile-card {
   background: white;
   padding: 25px;
   border-radius: 10px;
   margin-bottom: 25px;
   max-width: 650px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-top: 3px solid #FB923C;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
-.profile-card h2 { margin-top: 0; font-size: 20px; }
-.profile-card form { display: flex; flex-direction: column; gap: 12px; }
-.profile-card label { font-size: 14px; font-weight: bold; }
-.profile-card input, .profile-card select, .profile-card textarea {
+
+.profile-card h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #431D0D;
+}
+
+.profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-card label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #431D0D;
+}
+
+.profile-card input,
+.profile-card select,
+.profile-card textarea {
   padding: 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #FED7AA;
   border-radius: 5px;
   margin-bottom: 8px;
   font-family: inherit;
   font-size: 14px;
   background: white;
+  color: #1e293b;
 }
-.profile-card textarea { resize: vertical; }
-.actions { display: flex; gap: 12px; margin-top: 8px; }
+
+.profile-card input:focus,
+.profile-card select:focus,
+.profile-card textarea:focus {
+  outline: none;
+  border-color: #EA580C;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+.profile-card textarea {
+  resize: vertical;
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
 .actions button {
   flex: 1;
   padding: 12px;
-  background: #172033;
+  background: #EA580C;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
-.actions .cancel { background: #64748b; }
-.actions button:disabled { opacity: 0.6; cursor: not-allowed; }
-.success { color: #15803d; }
-.error { color: #dc2626; }
-.message { padding: 25px; }
+
+.actions button:hover {
+  background: #C2410C;
+}
+
+.actions .cancel {
+  background: #64748b;
+}
+
+.actions .cancel:hover {
+  background: #475569;
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages */
+.success {
+  color: #15803d;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.message {
+  padding: 25px;
+  background: white;
+  border-radius: 8px;
+}
+
+/* Responsive */
 @media (max-width: 600px) {
-  .dashboard { flex-direction: column; }
-  .sidebar { width: auto; }
-  .main-content { padding: 20px; }
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
 }
 </style>

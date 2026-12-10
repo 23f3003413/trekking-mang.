@@ -109,23 +109,34 @@ async function register() {
 }
 </script>
 
+
 <style scoped>
 .register-page {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f4f6f9;
-  padding: 30px 15px;
+  padding: 35px 15px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(rgba(20, 10, 35, 0.48), rgba(20, 10, 35, 0.65)),
+    url('../assets/register.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 .register-box {
   width: 100%;
   max-width: 480px;
   padding: 30px;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
 h1, h2, .subtitle, .login-link {
@@ -133,16 +144,17 @@ h1, h2, .subtitle, .login-link {
 }
 
 h1 {
-  color: #172033;
+  color: #431D0D;
   margin-bottom: 10px;
 }
 
 h2 {
+  color: #9A3412;
   margin-bottom: 8px;
 }
 
 .subtitle {
-  color: #64748b;
+  color: #64748B;
   margin-bottom: 25px;
 }
 
@@ -155,16 +167,22 @@ form {
 label {
   font-size: 14px;
   font-weight: bold;
-  color: #334155;
+  color: #7C2D12;
 }
 
 input, select, textarea {
   width: 100%;
   padding: 12px;
   box-sizing: border-box;
-  border: 1px solid #cbd5e1;
-  border-radius: 5px;
+  border: 1px solid #FED7AA;
+  border-radius: 6px;
   font-family: inherit;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #EA580C;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
 }
 
 textarea {
@@ -175,11 +193,16 @@ button {
   width: 100%;
   padding: 13px;
   margin-top: 12px;
-  background: #172033;
+  background: #EA580C;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover:not(:disabled) {
+  background: #C2410C;
 }
 
 button:disabled {
@@ -188,22 +211,37 @@ button:disabled {
 }
 
 .error {
-  color: #dc2626;
+  color: #DC2626;
   text-align: center;
 }
 
 .success {
-  color: #15803d;
+  color: #15803D;
   text-align: center;
 }
 
 .login-link {
   margin-top: 22px;
-  color: #64748b;
+  color: #64748B;
 }
 
 .login-link a {
-  color: #172033;
+  color: #EA580C;
   font-weight: bold;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .register-box {
+    padding: 22px 18px;
+  }
+
+  .register-page {
+    align-items: flex-start;
+  }
 }
 </style>

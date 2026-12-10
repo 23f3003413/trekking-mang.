@@ -1,6 +1,6 @@
 
 <template>
-  <div class="dashboard">
+  <div class="dashboard theme-staff">
 
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -13,6 +13,10 @@
 
         <router-link to="/staff/treks">
           Manage Treks
+        </router-link>
+
+        <router-link to="/staff/profile">
+          My Profile
         </router-link>
       </nav>
 
@@ -160,23 +164,26 @@ export default {
 }
 </script>
 
+
 <style scoped>
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
+  background: #f5f3ff;
   color: #1e293b;
   font-family: Arial, sans-serif;
 }
 
+/* Sidebar */
 .sidebar {
   width: 240px;
-  background: #172033;
+  background: #261638;
   color: white;
   padding: 25px 18px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  border-right: 3px solid #7c3aed;
 }
 
 .sidebar h2 {
@@ -191,21 +198,22 @@ export default {
 }
 
 .sidebar nav a {
-  color: #cbd5e1;
+  color: #ddd6fe;
   text-decoration: none;
   padding: 12px;
   border-radius: 6px;
+  transition: background 0.2s ease;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.router-link-active {
-  background: #334155;
+  background: #7c3aed;
   color: white;
 }
 
 .sidebar-footer {
   margin-top: auto;
-  color: #94a3b8;
+  color: #c4b5fd;
   font-size: 13px;
   display: flex;
   flex-direction: column;
@@ -214,7 +222,7 @@ export default {
 
 .sidebar-footer button {
   padding: 10px;
-  background: #334155;
+  background: #7c3aed;
   color: white;
   border: none;
   border-radius: 5px;
@@ -222,13 +230,15 @@ export default {
 }
 
 .sidebar-footer button:hover {
-  background: #475569;
+  background: #6d28d9;
 }
 
+/* Main content */
 .main-content {
   flex: 1;
   padding: 35px;
   min-width: 0;
+  background: #f5f3ff;
 }
 
 .topbar {
@@ -240,7 +250,7 @@ export default {
 
 .topbar h1 {
   margin: 0 0 8px;
-  color: #172033;
+  color: #261638;
 }
 
 .topbar p {
@@ -248,14 +258,17 @@ export default {
   margin: 0;
 }
 
+/* Staff badge */
 .staff-label {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #ede9fe;
+  color: #6d28d9;
   padding: 9px 15px;
   border-radius: 20px;
   font-size: 13px;
+  font-weight: 600;
 }
 
+/* Participants section */
 .details-section {
   margin-top: 20px;
 }
@@ -269,6 +282,7 @@ export default {
 
 .section-header h2 {
   margin: 0 0 8px;
+  color: #4c1d95;
 }
 
 .section-header p {
@@ -277,17 +291,20 @@ export default {
 }
 
 .count-label {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #ede9fe;
+  color: #6d28d9;
   padding: 9px 14px;
   border-radius: 20px;
   font-size: 13px;
+  font-weight: 600;
 }
 
+/* Table */
 .table-container {
   background: white;
   border-radius: 10px;
   overflow-x: auto;
+  border-top: 3px solid #8b5cf6;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
@@ -305,8 +322,8 @@ th, td {
 }
 
 th {
-  background: #f8fafc;
-  color: #475569;
+  background: #ede9fe;
+  color: #4c1d95;
 }
 
 td {
@@ -314,31 +331,44 @@ td {
 }
 
 tbody tr:hover {
-  background: #f8fafc;
+  background: #f5f3ff;
 }
 
+/* Empty state */
 .empty-state {
   background: white;
   padding: 45px 20px;
   text-align: center;
   border-radius: 10px;
+  border-top: 3px solid #8b5cf6;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.empty-state h3 {
+  color: #4c1d95;
 }
 
 .empty-state p {
   color: #64748b;
 }
 
+/* Back button */
 .back-button {
   margin-top: 25px;
-  background: #172033;
+  background: #7c3aed;
   color: white;
   border: none;
   padding: 11px 17px;
   border-radius: 5px;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
+.back-button:hover {
+  background: #6d28d9;
+}
+
+/* Messages */
 .message {
   padding: 25px;
   background: white;
@@ -353,8 +383,14 @@ tbody tr:hover {
 .error-message button {
   margin-left: 10px;
   padding: 8px 14px;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
+/* Responsive layout */
 @media (max-width: 600px) {
   .dashboard {
     flex-direction: column;

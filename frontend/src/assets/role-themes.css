@@ -1,0 +1,123 @@
+/* Role-based theme variables */
+.theme-admin {
+  --role-primary: #0F766E;
+  --role-primary-hover: #115E59;
+  --role-light: #CCFBF1;
+  --role-focus: rgba(15, 118, 110, 0.2);
+}
+
+.theme-staff {
+  --role-primary: #7C3AED;
+  --role-primary-hover: #6D28D9;
+  --role-light: #EDE9FE;
+  --role-focus: rgba(124, 58, 237, 0.2);
+}
+
+.theme-trekker {
+  --role-primary: #EA580C;
+  --role-primary-hover: #C2410C;
+  --role-light: #FFEDD5;
+  --role-focus: rgba(234, 88, 12, 0.2);
+}
+
+/* Sidebar */
+.theme-admin .sidebar,
+.theme-staff .sidebar,
+.theme-trekker .sidebar {
+  border-right: 3px solid var(--role-primary) !important;
+}
+
+.theme-admin .sidebar nav a:hover,
+.theme-staff .sidebar nav a:hover,
+.theme-trekker .sidebar nav a:hover,
+.theme-admin .sidebar nav a.active,
+.theme-staff .sidebar nav a.active,
+.theme-trekker .sidebar nav a.active {
+  background: var(--role-primary) !important;
+  color: #fff !important;
+}
+
+/* Primary buttons */
+.theme-admin .primary-btn,
+.theme-staff .primary-btn,
+.theme-trekker .primary-btn,
+.theme-admin .main-content button:not(.danger-btn):not(.delete-btn),
+.theme-staff .main-content button:not(.danger-btn):not(.delete-btn),
+.theme-trekker .main-content button:not(.danger-btn):not(.delete-btn) {
+  --button-accent: var(--role-primary);
+}
+
+/* Common primary action classes */
+.theme-admin .primary-btn,
+.theme-staff .primary-btn,
+.theme-trekker .primary-btn,
+.theme-admin .main-content button.primary,
+.theme-staff .main-content button.primary,
+.theme-trekker .main-content button.primary {
+  background-color: var(--role-primary) !important;
+  border-color: var(--role-primary) !important;
+  color: #fff !important;
+}
+
+.theme-admin .primary-btn:hover,
+.theme-staff .primary-btn:hover,
+.theme-trekker .primary-btn:hover,
+.theme-admin .main-content button.primary:hover,
+.theme-staff .main-content button.primary:hover,
+.theme-trekker .main-content button.primary:hover {
+  background-color: var(--role-primary-hover) !important;
+}
+
+/* Links and accent text */
+.theme-admin .main-content a,
+.theme-staff .main-content a,
+.theme-trekker .main-content a {
+  color: var(--role-primary);
+}
+
+.theme-admin .main-content a:hover,
+.theme-staff .main-content a:hover,
+.theme-trekker .main-content a:hover {
+  color: var(--role-primary-hover);
+}
+
+/* Form focus */
+.theme-admin input:focus,
+.theme-admin select:focus,
+.theme-admin textarea:focus,
+.theme-staff input:focus,
+.theme-staff select:focus,
+.theme-staff textarea:focus,
+.theme-trekker input:focus,
+.theme-trekker select:focus,
+.theme-trekker textarea:focus {
+  border-color: var(--role-primary) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--role-focus) !important;
+}
+
+/* Table headings */
+.theme-admin table th,
+.theme-staff table th,
+.theme-trekker table th {
+  background-color: var(--role-light);
+}
+
+/* Common labels and role indicators */
+.theme-admin .staff-label,
+.theme-admin .role-label,
+.theme-staff .staff-label,
+.theme-staff .role-label,
+.theme-trekker .staff-label,
+.theme-trekker .role-label {
+  background-color: var(--role-light) !important;
+  color: var(--role-primary) !important;
+}
+
+/* Pagination and selected controls */
+.theme-admin .pagination .active,
+.theme-staff .pagination .active,
+.theme-trekker .pagination .active {
+  background-color: var(--role-primary) !important;
+  color: #fff !important;
+}

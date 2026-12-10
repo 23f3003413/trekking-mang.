@@ -1,6 +1,6 @@
 
 <template>
-  <div class="dashboard">
+  <div class="dashboard theme-trekker">
     <aside class="sidebar">
       <h2>TrekManager</h2>
       <nav>
@@ -125,93 +125,217 @@ async function logout() {
 onMounted(fetchProfile)
 </script>
 
+
 <style scoped>
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
-  color: #1e293b;
+  background: #FFF7ED;
+  color: #431D0D;
   font-family: Arial, sans-serif;
 }
+
 .sidebar {
   width: 240px;
-  background: #172033;
+  background: #431D0D;
   color: white;
   padding: 25px 18px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
 }
-.sidebar h2 { margin-bottom: 35px; font-size: 23px; }
-.sidebar nav { display: flex; flex-direction: column; gap: 10px; }
+
+.sidebar h2 {
+  margin-bottom: 35px;
+  font-size: 23px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .sidebar nav a {
-  color: #cbd5e1;
+  color: #FED7AA;
   text-decoration: none;
   padding: 12px;
   border-radius: 6px;
+  transition: background 0.2s;
 }
-.sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: white; }
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #EA580C;
+  color: white;
+}
+
 .sidebar-footer {
   margin-top: auto;
-  color: #94a3b8;
+  color: #FDBA74;
   font-size: 13px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.sidebar-footer button { padding: 10px; cursor: pointer; }
-.main-content { flex: 1; padding: 35px; min-width: 0; }
-.topbar { margin-bottom: 30px; }
-.topbar h1 { margin: 0 0 8px; }
-.topbar p { color: #64748b; margin: 0; }
+
+.sidebar-footer button {
+  padding: 10px;
+  cursor: pointer;
+  background: #EA580C;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.sidebar-footer button:hover {
+  background: #C2410C;
+}
+
+.main-content {
+  flex: 1;
+  padding: 35px;
+  min-width: 0;
+}
+
+.topbar {
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  margin: 0 0 8px;
+  color: #431D0D;
+}
+
+.topbar p {
+  color: #9A3412;
+  margin: 0;
+}
+
 .profile-card {
   background: white;
   padding: 25px;
   border-radius: 10px;
   margin-bottom: 25px;
   max-width: 750px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-top: 4px solid #FB923C;
+  box-shadow: 0 2px 8px rgba(67, 29, 13, 0.07);
 }
-.profile-card h2 { margin-top: 0; font-size: 20px; }
-.card-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-.card-heading button, .profile-card form button {
+
+.profile-card h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #7C2D12;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.card-heading button,
+.profile-card form button {
   padding: 12px 18px;
-  background: #172033;
+  background: #EA580C;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  transition: background 0.2s;
 }
+
+.card-heading button:hover,
+.profile-card form button:hover:not(:disabled) {
+  background: #C2410C;
+}
+
 .details-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 22px;
   margin-top: 25px;
 }
-.details-grid label, .profile-card label {
+
+.details-grid label,
+.profile-card label {
   font-size: 14px;
   font-weight: bold;
-  color: #64748b;
+  color: #9A3412;
 }
-.details-grid p { margin: 8px 0 0; overflow-wrap: anywhere; }
-.full-width { grid-column: 1 / -1; }
-.profile-card form { display: flex; flex-direction: column; gap: 12px; }
+
+.details-grid p {
+  margin: 8px 0 0;
+  color: #431D0D;
+  overflow-wrap: anywhere;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .profile-card input {
   padding: 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #FED7AA;
   border-radius: 5px;
   margin-bottom: 8px;
+  outline: none;
 }
-.profile-card form button:disabled { opacity: 0.6; cursor: not-allowed; }
-.success { color: #15803d; }
-.error { color: #dc2626; }
-.message { padding: 25px; }
+
+.profile-card input:focus {
+  border-color: #EA580C;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+}
+
+.profile-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success {
+  color: #15803D;
+}
+
+.error {
+  color: #DC2626;
+}
+
+.message {
+  padding: 25px;
+  color: #9A3412;
+}
+
 @media (max-width: 600px) {
-  .dashboard { flex-direction: column; }
-  .sidebar { width: auto; }
-  .main-content { padding: 20px; }
-  .details-grid { grid-template-columns: 1fr; }
-  .full-width { grid-column: auto; }
-  .card-heading { align-items: flex-start; flex-direction: column; }
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 </style>

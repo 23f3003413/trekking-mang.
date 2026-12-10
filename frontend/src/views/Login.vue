@@ -75,55 +75,115 @@ async function login() {
 }
 </script>
 
+
 <style scoped>
 .login-page {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f4f6f9;
+  padding: 25px 15px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(rgba(10, 15, 25, 0.48), rgba(10, 15, 25, 0.65)),
+    url('../assets/login.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .login-box {
-  width: 350px;
-  padding: 30px;
-  background: white;
-  border-radius: 10px;
+  width: 100%;
+  max-width: 350px;
+  padding: 35px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 14px;
   text-align: center;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.login-box h1 {
+  color: #431D0D;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.login-box h2 {
+  color: #9A3412;
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 input {
   width: 100%;
-  padding: 12px;
-  margin: 10px 0;
+  padding: 13px;
+  margin: 0;
   box-sizing: border-box;
+  border: 1px solid #FED7AA;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #EA580C;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
 }
 
 button {
   width: 100%;
-  padding: 12px;
-  margin-top: 10px;
+  padding: 13px;
+  margin-top: 8px;
   cursor: pointer;
+  background: #EA580C;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+button:hover:not(:disabled) {
+  background: #C2410C;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .error {
-  color: #dc2626;
+  color: #DC2626;
+  font-size: 14px;
 }
 
 .register-link {
   margin-top: 20px;
-  color: #64748b;
+  color: #64748B;
   font-size: 14px;
 }
 
 .register-link a {
-  color: #172033;
+  color: #EA580C;
   font-weight: bold;
   text-decoration: none;
 }
 
 .register-link a:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 25px 20px;
+  }
 }
 </style>

@@ -1,6 +1,6 @@
 
 <template>
-  <div class="dashboard">
+  <div class="dashboard theme-trekker">
     <aside class="sidebar">
       <h2>TrekManager</h2>
 
@@ -192,23 +192,26 @@ async function logout() {
 onMounted(fetchTreks)
 </script>
 
+
 <style scoped>
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
+  background: #FFF7ED;
   color: #1e293b;
   font-family: Arial, sans-serif;
 }
 
+/* Sidebar */
 .sidebar {
   width: 240px;
-  background: #172033;
+  background: #431D0D;
   color: white;
   padding: 25px 18px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  border-right: 3px solid #EA580C;
 }
 
 .sidebar h2 {
@@ -223,21 +226,22 @@ onMounted(fetchTreks)
 }
 
 .sidebar nav a {
-  color: #cbd5e1;
+  color: #FED7AA;
   text-decoration: none;
   padding: 12px;
   border-radius: 6px;
+  transition: background 0.2s ease;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-  background: #334155;
+  background: #EA580C;
   color: white;
 }
 
 .sidebar-footer {
   margin-top: auto;
-  color: #94a3b8;
+  color: #FDBA74;
   font-size: 13px;
   display: flex;
   flex-direction: column;
@@ -246,13 +250,23 @@ onMounted(fetchTreks)
 
 .sidebar-footer button {
   padding: 10px;
+  background: #EA580C;
+  color: white;
+  border: none;
+  border-radius: 5px;
   cursor: pointer;
 }
 
+.sidebar-footer button:hover {
+  background: #C2410C;
+}
+
+/* Main Content */
 .main-content {
   flex: 1;
   padding: 35px;
   min-width: 0;
+  background: #FFF7ED;
 }
 
 .topbar {
@@ -261,6 +275,7 @@ onMounted(fetchTreks)
 
 .topbar h1 {
   margin: 0 0 8px;
+  color: #431D0D;
 }
 
 .topbar p {
@@ -268,11 +283,13 @@ onMounted(fetchTreks)
   margin: 0;
 }
 
+/* Filters */
 .filters,
 .trek-card {
   background: white;
   padding: 24px;
   border-radius: 10px;
+  border-top: 3px solid #FB923C;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
@@ -280,6 +297,7 @@ onMounted(fetchTreks)
 .trek-section h2 {
   font-size: 20px;
   margin-top: 0;
+  color: #431D0D;
 }
 
 .filter-grid {
@@ -292,10 +310,20 @@ onMounted(fetchTreks)
 .filter-grid select {
   width: 100%;
   padding: 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #FED7AA;
   border-radius: 5px;
+  background: white;
+  color: #1e293b;
 }
 
+.filter-grid input:focus,
+.filter-grid select:focus {
+  outline: none;
+  border-color: #EA580C;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+/* Filter Buttons */
 .filter-actions {
   display: flex;
   gap: 10px;
@@ -305,17 +333,28 @@ onMounted(fetchTreks)
 .filter-actions button,
 .book-btn {
   padding: 10px 16px;
-  background: #172033;
+  background: #EA580C;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.filter-actions button:hover,
+.book-btn:hover {
+  background: #C2410C;
 }
 
 .filter-actions .reset-btn {
-  background: #64748b;
+  background: #9A3412;
 }
 
+.filter-actions .reset-btn:hover {
+  background: #7C2D12;
+}
+
+/* Trek Cards */
 .trek-section {
   margin-top: 30px;
 }
@@ -328,6 +367,7 @@ onMounted(fetchTreks)
 
 .trek-card h3 {
   margin-top: 0;
+  color: #9A3412;
 }
 
 .trek-card p {
@@ -335,6 +375,7 @@ onMounted(fetchTreks)
   font-size: 14px;
 }
 
+/* Trek Status */
 .status {
   display: inline-block;
   background: #dcfce7;
@@ -345,6 +386,7 @@ onMounted(fetchTreks)
   margin: 10px 0;
 }
 
+/* Booking Button */
 .book-btn {
   display: block;
   width: 100%;
@@ -356,8 +398,11 @@ onMounted(fetchTreks)
   cursor: not-allowed;
 }
 
+/* Messages */
 .message {
   padding: 25px;
+  background: white;
+  border-radius: 8px;
 }
 
 .success {
@@ -370,6 +415,7 @@ onMounted(fetchTreks)
   margin-top: 18px;
 }
 
+/* Responsive */
 @media (max-width: 900px) {
   .filter-grid {
     grid-template-columns: repeat(2, 1fr);
